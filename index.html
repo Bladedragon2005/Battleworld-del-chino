@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un planeta vivo</title>
+<meta name="claude:search" content="Juego de dios en 3D en español. Un planeta entero con clima, criaturas que evolucionan y pueblos con idioma, religión, guerras y crónica propia. La persona lanza lluvia, rayos, meteoritos, milagros o bestias y elige mundo: uno original o los inspirados en Black Clover, JoJo's, One Piece, Naruto, Ataque a los Titanes, Dragon Ball, Fullmetal Alchemist, Demon Slayer, Hunter x Hunter o todos mezclados. Simulador de civilizaciones, god game, sandbox.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="lienzo" aria-label="El planeta. Arrastra para girarlo y usa la rueda para acercarte."></canvas>
+<div id="etiquetas"></div>
+<div id="carga"><p>Se está formando un planeta…</p></div>
+
+<main id="inicio">
+  <h1>Un planeta vivo</h1>
+  <p class="lema">Tú eres su dios. Ellos ya lo notarán.</p>
+  <button id="sigue" class="acc" hidden></button>
+  <label for="nombre">Nombre del mundo</label>
+  <input id="nombre" maxlength="24" autocomplete="off" spellcheck="false">
+  <div id="mundos" role="group" aria-label="Elige mundo"></div>
+  <p id="mdesc"></p>
+  <button id="crear" class="acc grande">Empezar</button>
+  <p class="nota-fan">Los mundos de anime son homenajes de fan, sin relación con sus autores.</p>
+</main>
+
+<div id="juego" hidden>
+  <header id="barra">
+    <div id="cuando"><strong id="titmundo"></strong><span id="anio"></span><small id="era"></small><small id="gente"></small></div>
+    <div id="vel" role="group" aria-label="Velocidad del tiempo"></div>
+    <nav id="libros" aria-label="Libros del mundo"></nav>
+    <div id="utiles"><button id="bpie" aria-label="Bajar a pie" title="Bajar a pie (B)"></button><button id="bvolar" aria-label="Volar" title="Volar (V)"></button><button id="breb" aria-label="Rebobinar la historia" title="Rebobinar la historia"></button><button id="bdoc" aria-label="Modo documental" title="Modo documental"></button><button id="bmapa" aria-label="Mapa político" title="Mapa político" aria-pressed="false"></button><button id="bson" aria-label="Sonido" title="Sonido"></button><button id="bmenu" aria-label="Menú" title="Menú"></button></div>
+    <div id="sonido" hidden><label for="vol">Volumen <output id="voln"></output></label><input id="vol" type="range" min="0" max="100"><label for="volm">Música <output id="volmn"></output></label><input id="volm" type="range" min="0" max="100"><button id="bcalla">Silenciar</button></div>
+    <div id="menu" hidden><button id="mlibre">Fe infinita</button><button id="mguarda">Guardar</button><button id="mnuevo">Otro mundo</button></div>
+  </header>
+  <div id="feed" aria-live="polite"></div>
+  <aside id="ficha" hidden></aside>
+  <section id="panel" hidden></section>
+  <div id="stand" hidden></div>
+  <div id="deseo" hidden></div>
+  <p id="pista" hidden></p>
+  <p id="aviso" role="status"></p>
+  <p id="za" hidden></p>
+  <footer id="mando">
+    <div id="sub" hidden></div>
+    <div id="fe" title="Fe: se gasta con cada poder y crece con quien reza"><span>Fe</span><b></b><div><i></i></div></div>
+    <div id="poderes"></div>
+  </footer>
+  <div id="ayuda" hidden></div>
+  <div id="vuelo" hidden><div id="vdat"><strong id="vkm"></strong><span id="var"></span></div><p id="vtec"></p><div id="vbot"><button id="vrival">Buscar rival (F)</button><button id="vfin">Volver a tierra</button></div></div>
+  <div id="duelo" hidden><strong id="dnom"></strong><div class="bvida"><i id="dsuyo"></i></div><div class="bvida mia"><i id="dmio"></i></div><small>Tu vida</small></div>
+  <div id="vmira" hidden><i></i></div>
+  <div id="dgolpe"></div>
+  <div id="apie" hidden><div class="vdat"><strong id="plug"></strong></div><p id="ptec"></p><button id="pfin">Volver al cielo</button></div>
+  <section id="dialogo" hidden></section>
+  <section id="rebob" hidden aria-label="Historia del mundo"><button id="rplay" aria-label="Reproducir"></button><strong id="ranio"></strong><p id="rque"></p><button id="rfin">Volver al presente</button><div id="rgraf"><canvas id="rlienzo"></canvas><input id="rbarra" type="range" min="0" value="0" aria-label="Año"></div><div id="rbot"><button id="rrama"></button><button id="rotra">Volver a la otra línea</button></div></section>
+  <div id="docu" hidden><div id="dcorte"></div><div id="dtit"><small></small><strong></strong></div><p id="dtxt" aria-live="polite"></p><div id="dbot"><button id="dvoz"></button><button id="dsig">Siguiente</button><button id="dfin">Salir</button></div></div>
+  <div id="haza" role="status" hidden></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/lengua.js"></script>
+<script src="js/vida.js"></script>
+<script src="js/pueblos.js"></script>
+<script src="js/tierra.js"></script>
+<script src="js/mundos.js"></script>
+<script src="js/bestias.js"></script>
+<script src="js/poderes.js"></script>
+<script src="js/mundos2.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/bestias2.js"></script>
+<script src="js/vista.js"></script>
+<script src="js/modelos.js"></script>
+<script src="js/escena.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/efectos.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/vuelo.js"></script>
+<script src="js/mundos-vista.js"></script>
+<script src="js/historia.js"></script>
+<script src="js/modos.js"></script>
+<script src="js/duelo.js"></script>
+<script src="js/pie.js"></script>
+<script src="js/principal.js"></script>
+</body>
+</html>
